@@ -3,7 +3,7 @@ package com.pluralsight.demo.internship.service;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
-
+import java.util.stream.Collectors;
 import java.util.List;
 
 @Service
@@ -40,4 +40,12 @@ public class CandidateService {
     public void deleteCandidate(Long id) {
         candidateRepository.deleteById(id);
     }
+
+    public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
+        return candidateRepository.findAll().stream()
+                .filter(c -> c.getFieldOfStudy() != null)
+                .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
+                .collect(Collectors.toList());
+    }
+
 }

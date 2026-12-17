@@ -1,3 +1,5 @@
+
+
 package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
@@ -20,8 +22,17 @@ public class CandidateController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates() {
-        List<Candidate> candidates = candidateService.getAllCandidates();
+    public ResponseEntity<List<Candidate>> getAllCandidates(
+            @RequestParam(required = false) String fieldOfStudy) {
+
+        List<Candidate> candidates;
+
+        if (fieldOfStudy != null) {
+            candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
+
         return ResponseEntity.ok(candidates);
     }
 
@@ -33,7 +44,6 @@ public class CandidateController {
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
-        // Same flaw: returns 200 instead of 201
         Candidate created = candidateService.createCandidate(candidate);
         return ResponseEntity.ok(created);
     }
@@ -42,6 +52,7 @@ public class CandidateController {
     public ResponseEntity<Candidate> updateCandidate(
             @PathVariable Long id,
             @RequestBody Candidate candidate) {
+
         Candidate updated = candidateService.updateCandidate(id, candidate);
         return ResponseEntity.ok(updated);
     }
@@ -52,3 +63,4 @@ public class CandidateController {
         return ResponseEntity.noContent().build();
     }
 }
+
